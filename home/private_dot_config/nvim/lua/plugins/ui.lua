@@ -4,7 +4,14 @@ return {
     "folke/tokyonight.nvim",
     lazy = false,
     priority = 1000,
-    opts = { style = "night" },
+    opts = {
+      style = "night",
+      -- Let the terminal's background (Melange Dark, #292522) show through instead of
+      -- tokyonight's navy-black; syntax colours stay tokyonight. Floats keep a solid
+      -- background so popups stay readable.
+      transparent = true,
+      styles = { sidebars = "transparent", floats = "dark" },
+    },
     config = function(_, opts)
       require("tokyonight").setup(opts)
       vim.cmd.colorscheme("tokyonight")

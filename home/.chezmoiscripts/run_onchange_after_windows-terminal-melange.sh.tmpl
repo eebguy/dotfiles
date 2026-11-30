@@ -1,0 +1,19 @@
+{{- if and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
+#!/bin/sh
+# WSL only: install the Melange Dark colour scheme into Windows Terminal as a JSON
+# fragment (adds the scheme without touching settings.json). Re-runs when the scheme changes.
+# scheme hash: {{ joinPath .chezmoi.workingTree "windows-terminal/melange-dark.json" | include | sha256sum }}
+src={{ joinPath .chezmoi.workingTree "windows-terminal/melange-dark.json" | quote }}
+
+cmd=$(command -v cmd.exe 2>/dev/null || echo /mnt/c/Windows/System32/cmd.exe)
+# cmd.exe warns about UNC paths when started from a Linux directory, so run it from C:
+la=$(cd /mnt/c && "$cmd" /c 'echo %LOCALAPPDATA%' 2>/dev/null | tr -d '\r')
+if [ -z "$la" ] || [ "$la" = '%LOCALAPPDATA%' ]; then
+  printf '%s\n' "chezmoi: couldn't find Windows' LOCALAPPDATA; Windows Terminal scheme not installed" >&2
+  exit 0
+fi
+dir="$(wslpath -u "$la")/Microsoft/Windows Terminal/Fragments/dotfiles"
+mkdir -p "$dir" && cp "$src" "$dir/melange-dark.json" &&
+  printf '%s\n' "Windows Terminal: Melange Dark scheme installed (pick it in Settings > Appearance > Color scheme)"
+exit 0
+{{ end -}}

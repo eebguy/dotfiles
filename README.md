@@ -75,8 +75,14 @@ home/             chezmoi source state (.chezmoiroot points here)
 | zsh | `~/.zshenv`, `~/.zshrc`, `~/.config/zsh/aliases.zsh` | antidote plugins, cached starship/zoxide init |
 | Tab completion | `~/.config/zsh/completions.zsh`, `~/.config/zsh/functions/` | kubectl, helm, gh, chezmoi, rg, fd, uv, terraform, vault, nomad, consul, aws, az, gcloud; generated files cached in `~/.cache/zsh/completions`, rebuilt when a tool is upgraded |
 | starship | `~/.config/starship/starship.toml` | BMW palette |
-| tmux | `~/.config/tmux/tmux.conf` | prefix `Ctrl-a`, `Ctrl-h/j/k/l` shared with Neovim |
+| tmux | `~/.config/tmux/tmux.conf` | prefix `Ctrl-a`, `Ctrl-h/j/k/l` shared with Neovim; status bar on the terminal's background |
+| iTerm2 (macOS) | `~/Library/Application Support/iTerm2/DynamicProfiles/melange.json` | [Melange Dark](https://github.com/savq/melange-nvim) colours only; font and the rest inherit from your default profile. Pick it once: Settings → Profiles → Melange Dark → Other Actions → Set as Default |
+| Windows Terminal (WSL) | `windows-terminal/melange-dark.json` → `%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\dotfiles\` | Melange Dark scheme, installed as a fragment by a chezmoi script (settings.json untouched). Pick it once: Settings → your profile → Appearance → Color scheme |
 | Neovim | `~/.config/nvim/` | lazy.nvim; LSP for Go, Terraform, shell, YAML (Kubernetes), Lua, Markdown. `<Space>` shows the keymaps |
+
+Terminal colours: [Melange Dark](https://github.com/savq/melange-nvim) (MIT, © Sergio Alejandro
+Vargas) as the background and base palette in iTerm2 and Windows Terminal; the prompt,
+tmux bar and Neovim keep their own colours on top (Neovim's background is transparent).
 
 On first start Neovim installs its plugins, syntax parsers and language servers by itself
 (give it a minute; `:Lazy` and `:Mason` show progress).
