@@ -660,6 +660,16 @@ vendor_azurecli() {
   chmod 755 "$BIN/az"
 }
 
+vendor_ansible() {
+  # The `ansible` package (core + community collections) in its own uv venv. Its commands
+  # (ansible, ansible-playbook, ...) live in ansible-core, hence --with-executables-from.
+  # Python 3.13: ansible >= 15 requires it (uv downloads it). argcomplete enables Tab completion.
+  ensure_uv
+  env UV_TOOL_BIN_DIR="$BIN" uv tool install --quiet --force --python 3.13 \
+    --with-executables-from ansible-core --with argcomplete ansible
+  "$BIN/ansible" --version >/dev/null      # fail loudly if the install is unusable
+}
+
 vendor_google_cloud_sdk() {
   case $OS-$ARCH in
     linux-amd64|darwin-amd64) a=x86_64 ;;

@@ -51,6 +51,7 @@ terraform          via=vendor  brew=hashicorp/tap/terraform  apt=-  dnf=-  apk=-
 vault              via=vendor  brew=hashicorp/tap/vault  apt=-  dnf=-  apk=-
 nomad              via=vendor  brew=hashicorp/tap/nomad  apt=-  dnf=-  apk=-
 consul             via=vendor  brew=hashicorp/tap/consul  apt=-  dnf=-  apk=-
+ansible            via=vendor  apt=-  dnf=-  pacman=-  zypper=-  apk=-  port=-
 
 # --- development -------------------------------------------------------------
 tree-sitter-cli    via=vendor  cmd=tree-sitter  apt=-  dnf=-  zypper=-  pacman=tree-sitter-cli  apk=tree-sitter-cli  port=-

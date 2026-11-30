@@ -7,7 +7,7 @@
 #              and regenerated only when the tool's binary is newer than the cache
 #   bash-style terraform, vault, nomad, consul, aws: the tool answers completion
 #              requests itself (bash `complete -C`); _bash_complete asks it at Tab time
-#   argcomplete az, gcloud (Python argcomplete); _argcomplete asks them at Tab time
+#   argcomplete az, gcloud, ansible* (Python argcomplete); _argcomplete asks them at Tab time
 #
 # A completion that already exists elsewhere (Homebrew, a distro package, zsh itself)
 # always wins; nothing here overrides it. Add a tool by adding it to a table below.
@@ -34,7 +34,9 @@ typeset -gA _zcomp_patch=(
   kubectl  's/__complete \${words\[2,-1\]}/__complete --request-timeout=2s ${words[2,-1]}/'
 )
 typeset -ga _zcomp_bash=(terraform vault nomad consul packer aws)
-typeset -ga _zcomp_argcomplete=(az gcloud)
+typeset -ga _zcomp_argcomplete=(az gcloud
+  ansible ansible-playbook ansible-galaxy ansible-vault ansible-doc
+  ansible-config ansible-inventory ansible-console ansible-pull)
 
 () {
   local cmd f changed=0

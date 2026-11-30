@@ -49,7 +49,7 @@ On Linux each one is installed one of two ways (on macOS, Homebrew first — see
 - **native** — the distro's package manager (`git`, `zsh`, `openssl`, `tmux`, anything you add by name).
 - **vendor** — the official upstream release into `~/.local` (no sudo, always current):
   Go, govulncheck, Neovim, eza, chezmoi, starship, fzf, zoxide, ripgrep, fd, tree-sitter,
-  Node.js (LTS), GitHub CLI, kubectl, Helm, Terraform, Vault, Nomad, Consul, AWS CLI v2,
+  Node.js (LTS), Ansible (via `uv`), GitHub CLI, kubectl, Helm, Terraform, Vault, Nomad, Consul, AWS CLI v2,
   Azure CLI (via `uv`), Google Cloud CLI, Maple Mono NF. On WSL the font is also
   installed for Windows, since Windows Terminal renders with Windows fonts, and
   `win32yank` gives Neovim the Windows clipboard.
@@ -73,7 +73,7 @@ home/             chezmoi source state (.chezmoiroot points here)
 | Tool | Config | Notes |
 |---|---|---|
 | zsh | `~/.zshenv`, `~/.zshrc`, `~/.config/zsh/aliases.zsh` | antidote plugins, cached starship/zoxide init |
-| Tab completion | `~/.config/zsh/completions.zsh`, `~/.config/zsh/functions/` | kubectl, helm, gh, chezmoi, rg, fd, uv, terraform, vault, nomad, consul, aws, az, gcloud; generated files cached in `~/.cache/zsh/completions`, rebuilt when a tool is upgraded |
+| Tab completion | `~/.config/zsh/completions.zsh`, `~/.config/zsh/functions/` | kubectl, helm, gh, chezmoi, rg, fd, uv, terraform, vault, nomad, consul, aws, az, gcloud, ansible; generated files cached in `~/.cache/zsh/completions`, rebuilt when a tool is upgraded |
 | starship | `~/.config/starship/starship.toml` | BMW palette |
 | tmux | `~/.config/tmux/tmux.conf` | prefix `Ctrl-a`, `Ctrl-h/j/k/l` shared with Neovim; status bar on the terminal's background |
 | iTerm2 (macOS) | `~/Library/Application Support/iTerm2/DynamicProfiles/melange.json` | [Melange Dark](https://github.com/savq/melange-nvim) colours only; font and the rest inherit from your default profile. Pick it once: Settings → Profiles → Melange Dark → Other Actions → Set as Default |

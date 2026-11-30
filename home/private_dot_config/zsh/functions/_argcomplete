@@ -1,6 +1,6 @@
 #autoload
-# Completion for Python CLIs built on argcomplete: Azure CLI (az) and Google Cloud CLI
-# (gcloud). The program runs in completion mode (_ARGCOMPLETE=1), reads COMP_LINE /
+# Completion for Python CLIs built on argcomplete: Azure CLI (az), Google Cloud CLI
+# (gcloud) and Ansible (ansible, ansible-playbook, ...). The program runs in completion mode (_ARGCOMPLETE=1), reads COMP_LINE /
 # COMP_POINT and writes candidates to file descriptor 8. Registered by
 # ~/.config/zsh/completions.zsh. Each Tab starts the CLI, so expect ~0.5-1s.
 
