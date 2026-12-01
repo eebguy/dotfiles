@@ -1,4 +1,6 @@
-format = """$username[@](bold fg:m_dark_blue)$hostname[>](bold fg:red) $directory$git_branch$git_status$character"""
+# --- BMW (previous) -------------------------------------------------------------
+# format = """$username[@](bold fg:m_dark_blue)$hostname[>](bold fg:red) $directory$git_branch$git_status$character"""
+format = """$username[@](fg:ui)$hostname[>](bold fg:red) $directory$git_branch$git_status$character"""
 
 # Adds schema support for editor autocompletion
 "$schema" = 'https://starship.rs/config-schema.json'
@@ -6,36 +8,54 @@ format = """$username[@](bold fg:m_dark_blue)$hostname[>](bold fg:red) $director
 # Inserts a blank line between shell prompts for readability
 add_newline = false
 
-palette = "bmw"
+# palette = "bmw"
+palette = "melange"
 
-[palettes.bmw]
-m_light_blue = '#81C4FF'
-m_dark_blue = '#16588E'
-m_red = '#E7222E'
-isle_of_man_green = '#164A3D'
-thundernight = '#3B2754'
+# [palettes.bmw]
+# m_light_blue = '#81C4FF'
+# m_dark_blue = '#16588E'
+# m_red = '#E7222E'
+# isle_of_man_green = '#164A3D'
+# thundernight = '#3B2754'
+
+# Melange Dark (https://github.com/savq/melange-nvim) — same colours as the terminal,
+# tmux and Neovim. Bright accents for prompt text, ui/com for punctuation.
+[palettes.melange]
+fg      = '#ECE1D7'
+ui      = '#867462'   # muted brown: separators
+com     = '#C1A78E'   # tan
+red     = '#D47766'
+yellow  = '#EBC06D'
+green   = '#85B695'
+cyan    = '#89B3B6'
+blue    = '#A3A9CE'
+magenta = '#CF9BC2'
 
 [git_branch]
 format = '[$symbol$branch(:$remote_branch)]($style) '
-style = 'bold fg:thundernight'
+# style = 'bold fg:thundernight'
+style = 'bold fg:magenta'
 
 [username]
-style_user = 'bold fg:m_light_blue'
+# style_user = 'bold fg:m_light_blue'
+style_user = 'bold fg:yellow'
 show_always = true
 format = '[$user]($style)'
 
 [hostname]
 ssh_only = false
 format = '[$hostname$ssh_symbol]($style) '
-style = 'bold fg:m_red'
+# style = 'bold fg:m_red'
+style = 'bold fg:blue'
 ssh_symbol = '🌐'
 
 [character]
-success_symbol = '[\$](bold green)'
-error_symbol = '[✗](bold red)'
+success_symbol = '[\$](bold fg:green)'
+error_symbol = '[✗](bold fg:red)'
 
 [directory]
-style = 'bold fg:isle_of_man_green'
+# style = 'bold fg:isle_of_man_green'
+style = 'bold fg:green'
 format = '[$path ]($style)'
 truncation_length = 8
 truncate_to_repo = true

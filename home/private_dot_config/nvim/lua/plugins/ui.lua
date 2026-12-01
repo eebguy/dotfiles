@@ -1,22 +1,31 @@
 return {
-  -- Colour scheme (blue-heavy, sits well with the BMW tmux/starship palette)
+  -- Colour scheme: Melange Dark, the same palette as the terminal, tmux and starship
+  -- (https://github.com/savq/melange-nvim). Its background is the terminal's #292522.
   {
-    "folke/tokyonight.nvim",
+    "savq/melange-nvim",
     lazy = false,
     priority = 1000,
-    opts = {
-      style = "night",
-      -- Let the terminal's background (Melange Dark, #292522) show through instead of
-      -- tokyonight's navy-black; syntax colours stay tokyonight. Floats keep a solid
-      -- background so popups stay readable.
-      transparent = true,
-      styles = { sidebars = "transparent", floats = "dark" },
-    },
-    config = function(_, opts)
-      require("tokyonight").setup(opts)
-      vim.cmd.colorscheme("tokyonight")
+    config = function()
+      vim.opt.background = "dark"
+      vim.cmd.colorscheme("melange")
     end,
   },
+
+  -- Previous colour scheme (tokyonight with a transparent background), kept for reference:
+  -- {
+  --   "folke/tokyonight.nvim",
+  --   lazy = false,
+  --   priority = 1000,
+  --   opts = {
+  --     style = "night",
+  --     transparent = true,
+  --     styles = { sidebars = "transparent", floats = "dark" },
+  --   },
+  --   config = function(_, opts)
+  --     require("tokyonight").setup(opts)
+  --     vim.cmd.colorscheme("tokyonight")
+  --   end,
+  -- },
 
   -- File-type icons (needs a Nerd Font, e.g. Maple Mono NF)
   {
@@ -37,7 +46,7 @@ return {
     event = "VeryLazy",
     opts = {
       options = {
-        theme = "tokyonight",
+        theme = "auto",   -- derived from the Melange colour scheme
         globalstatus = true,
         component_separators = "",
         section_separators = "",

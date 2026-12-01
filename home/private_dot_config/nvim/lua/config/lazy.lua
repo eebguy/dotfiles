@@ -17,7 +17,7 @@ require("lazy").setup({
   spec = { { import = "plugins" } },
   -- Keep the lockfile out of ~/.config/nvim so chezmoi doesn't see it as a local edit
   lockfile = vim.fn.stdpath("data") .. "/lazy-lock.json",
-  install = { colorscheme = { "tokyonight", "habamax" } },
+  install = { colorscheme = { "melange", "habamax" } },
   rocks = { enabled = false },          -- no plugin here needs luarocks
   checker = { enabled = false },        -- no background update checks; run :Lazy update yourself
   change_detection = { notify = false },
