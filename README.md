@@ -49,7 +49,7 @@ On Linux each one is installed one of two ways (on macOS, Homebrew first — see
 - **native** — the distro's package manager (`git`, `zsh`, `openssl`, `tmux`, anything you add by name).
 - **vendor** — the official upstream release into `~/.local` (no sudo, always current):
   Go, govulncheck, Neovim, eza, chezmoi, starship, fzf, zoxide, ripgrep, fd, tree-sitter,
-  Node.js (LTS), Ansible (via `uv`), GitHub CLI, kubectl, Helm, Terraform, Vault, Nomad, Consul, AWS CLI v2,
+  Node.js (LTS), Ansible (via `uv`), GitHub CLI, Claude Code, kubectl, Helm, Terraform, Vault, Nomad, Consul, AWS CLI v2,
   Azure CLI (via `uv`), Google Cloud CLI, Maple Mono NF. On WSL the font is also
   installed for Windows, since Windows Terminal renders with Windows fonts, and
   `win32yank` gives Neovim the Windows clipboard.

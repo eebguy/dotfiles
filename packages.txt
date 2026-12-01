@@ -58,3 +58,4 @@ tree-sitter-cli    via=vendor  cmd=tree-sitter  apt=-  dnf=-  zypper=-  pacman=t
 node               via=vendor  apt=-  dnf=nodejs  pacman=nodejs  zypper=nodejs  apk=nodejs  port=nodejs22
 win32yank          via=vendor  only=wsl  cmd=win32yank.exe  apt=-  dnf=-  pacman=-  zypper=-  apk=-  port=-
 github-cli         via=vendor  cmd=gh  brew=gh  apt=gh  dnf=gh  pacman=github-cli  zypper=gh  apk=github-cli  port=gh
+claude-code        via=vendor  cmd=claude  brew=claude-code  apt=-  dnf=-  pacman=-  zypper=-  apk=-  port=-

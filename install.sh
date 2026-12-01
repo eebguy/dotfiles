@@ -660,6 +660,16 @@ vendor_azurecli() {
   chmod 755 "$BIN/az"
 }
 
+vendor_claude_code() {
+  # Anthropic's native installer: verifies the download's checksum, installs into
+  # ~/.local/bin/claude and keeps itself updated. Refuses to run under sudo by design.
+  command -v bash >/dev/null 2>&1 || return 3          # the installer is a bash script
+  fetch https://claude.ai/install.sh "$TMP/claude-install.sh"
+  bash "$TMP/claude-install.sh"
+  [ "$BIN" = "$HOME/.local/bin" ] || ln -sf "$HOME/.local/bin/claude" "$BIN/claude"
+  "$HOME/.local/bin/claude" --version >/dev/null
+}
+
 vendor_ansible() {
   # The `ansible` package (core + community collections) in its own uv venv. Its commands
   # (ansible, ansible-playbook, ...) live in ansible-core, hence --with-executables-from.
